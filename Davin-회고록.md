@@ -1,3 +1,30 @@
+# 2020.02.02. 회고
+## 진행한 일
+**pitaka-server**
+1. posts table에 published column(boolean) 추가
+2. /posts/published/, /posts/draft/ API 추가(routes, controllers)
+3. (지난 주에 이어서) GraphQL에 대해, [Django](https://docs.graphene-python.org/projects/django/en/latest/)와 [Rails](https://graphql-ruby.org/getting_started)에 대한 server library들 중심으로 실제 백엔드 프레임워크에의 적용을 우선해서 이해하는 중
+
+**pitaka-web**
+1. 기능 구현 진행하며 html, css 리마인드
+2. Posts Page, Post Detail Page 기본적 구현 완료(routes, templates)
+3. navBar와 기존 page들의 style 개선, bootstrap 일부 적용
+
+## 부족했던 점 및 어려웠던 점
+1. 일요일 전에 Posts Page 관련 기능 구현을 모두 마쳐 PR을 한 상태면 좋았을 것(현재 기능적으로는 마무리한 상태).
+2. html에 style을 포함해서 기술했는데, css 파일을 따로 분리해내고 싶다는 생각도 했으나 해당 파일을 연결시키는 것이 좀 어려워서 일단 이렇게 함
+3. html에서 반복되는 div 등을 분리해내서 모듈화를 잘 하면 좋겠다고 생각했는데, React로만 frontend를 접했다보니 머리로는 이렇게 하면 되겠다 싶은데 직접 하기엔 아직 능숙하지 못한 경우가 자주 있었다. tmpl이 이런 것과 관련된 것인가? 아무튼 좀 더 하면서 공부해야 할듯.
+
+## 프로젝트 전반에 대한 추가적인 고민 및 제안
+1. pitaka-web을 구현하다보니, 같은 것을 `static/templates/` 내부에서 javascript로 구현할 수도 있고, 그 전에 `routes.go`에서 go로 구현할 수도 있네, 라는 상황을 벌써 자주 맞닥뜨렸다. 일단 의식적으로 `routes.go`에서 더 처리하려고 했는데, 이런 방식(`routes.go`라는 한 파일에 코드를 몰빵한다는 의미보다는(그건 그냥 파일을 나누거나 함수를 분리해내면 개선되는 문제니까), go로 사전에 최대한 처리해서 html으로 넘겨주는 방식이라는 의미)이 얼마나 좋은 것인지, 굳이 이렇게 하는 건 아닌지 하는 고민이 들었다. 물론 go는 조금씩 익히게 되긴 하는데, 그리 복잡한 처리들을 이 단계에서 얼마나 하게 될까 싶기도 하고(즉 이 정도로 짜면서 go 실력을 더 키울 수 있을까 하는 회의), 일단 pitaka-web repo에서 html의 비중이 이미 go를 넘어섰다... 그리고 page 구현이 복잡해짐에 따라 html, tmpl 파일 내에 javascript 코드가 갈수록 늘어날 수 있다고 생각한다. frontend에서 javascript(및 그 파생 언어들)의 위엄을 제대로 느끼고 있다.
+
+## 앞으로의 계획
+1. Posts Page 마무리(오늘 안에)
+2. blog, user 관련 설계와 스펙을 확정하고 이에 대한 기능 구현
+3. GraphQL 이해와 함께 실제 API에 적용하기
+4. Go(backend로서의 Go 포함), Gin에 더더 가까워지기
+
+
 # 2020.01.26. 회고
 ## 진행한 일
 **pitaka-server**
